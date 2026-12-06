@@ -33,3 +33,11 @@ Verified: `dotnet list <project> package --vulnerable --include-transitive` for 
 Tests: full suite 74/74 (UnitTests 44, IntegrationTests 3, FunctionalTests 12, PublicApiIntegrationTests 15)
 Behaviour: unchanged
 
+### S-01 - Remove the committed Data Protection key ring
+Pattern: P6
+Changed: `src/Web/key-768c1632-cf7b-41a9-bb7a-bff228ae8fba.xml` (deleted), `.gitignore`, `.gitleaks.toml` (new), `docs/security-review/evidence/02-gitleaks-*.json` (secret fields redacted)
+Why this shape: the file is an unencrypted ASP.NET Core Data Protection master key committed in upstream `13fed89` (2021-12-01). Nothing loads it: no `AddDataProtection` or `PersistKeysToFileSystem` call exists, so the default key ring outside the repository is in use, and the key expired 2022-03-01. Deleting it and ignoring `key-*.xml` closes the finding. The first rescan then flagged five strings inside the committed gitleaks evidence files, which quote what the scanner matched. Those fields are now redacted to a 4-character prefix plus length (rule, path, line and commit are kept, so the evidence still shows what was found and where), and `.gitleaks.toml` allowlists the evidence folder so future scans report real findings only. History is upstream's and is not rewritten; the exposure is recorded in S-05.
+Verified: `gitleaks detect --no-git --config .gitleaks.toml` -> "no leaks found", 0 findings (was 1 in the working tree).
+Tests: not applicable, no code path changed
+Behaviour: unchanged
+

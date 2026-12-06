@@ -1,0 +1,11 @@
+# gitleaks configuration for this repository.
+# The security review evidence folder holds scanner output, which by nature quotes the strings
+# the scanners matched (already redacted). Scanning it again only re-reports those strings.
+title = "eShopOnWeb"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Security review evidence files contain redacted scanner output"
+paths = ['''docs/security-review/evidence/.*''']
