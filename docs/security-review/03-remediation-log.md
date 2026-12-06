@@ -16,3 +16,11 @@ Verified: `dotnet list eShopOnWeb.sln package --vulnerable --include-transitive`
 Tests: FunctionalTests 12/12
 Behaviour: unchanged
 
+### D-07 - Remove AutoMapper, map the three catalog DTOs explicitly
+Pattern: P3
+Changed: `src/PublicApi/CatalogDtoMappings.cs` (new), `src/PublicApi/MappingProfile.cs` (deleted), the three list endpoints under `src/PublicApi/*Endpoints/`, `src/PublicApi/Program.cs`, `src/PublicApi/PublicApi.csproj`, `src/Web/Web.csproj`, `Directory.Packages.props`
+Why this shape: the only patched AutoMapper versions are 15.1.4 and 16.3.0. Reaching them from 12.0.1 means the v13 package consolidation (API change) and the v15 licence change. The code had three `CreateMap` lines doing flat property copies, two of them with a single rename. Three extension methods replace them exactly. Web referenced the package and never used it; that reference is gone too. The endpoints lose a constructor dependency and nothing else.
+Verified: `dotnet list eShopOnWeb.sln package --vulnerable --include-transitive` -> AutoMapper absent (was High x3 in 4 projects). `dotnet build` -> 0 errors.
+Tests: PublicApiIntegrationTests 15/15, FunctionalTests 12/12
+Behaviour: unchanged
+
