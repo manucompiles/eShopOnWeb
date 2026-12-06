@@ -24,3 +24,12 @@ Verified: `dotnet list eShopOnWeb.sln package --vulnerable --include-transitive`
 Tests: PublicApiIntegrationTests 15/15, FunctionalTests 12/12
 Behaviour: unchanged
 
+### D-03, D-04, D-05, D-06, D-08, D-09 - Patch-level bumps within .NET 8
+Pattern: P2
+Changed: `Directory.Packages.props` only
+Why this shape: all remaining dependency findings were fixed in later patches of the same majors the project already used. Central package management made this six variable or version edits: `AspNetVersion` 8.0.2 -> 8.0.34, `EntityFramworkCoreVersion` 8.0.2 -> 8.0.34, `SystemExtensionVersion` 8.0.0 -> 8.0.1, `System.Text.Json` 8.0.3 -> 8.0.6, `Azure.Identity` 1.10.4 -> 1.21.0, `Azure.Extensions.AspNetCore.Configuration.Secrets` 1.3.1 -> 1.5.2. One coupling surfaced: `JwtBearer 8.0.34` requires `System.IdentityModel.Tokens.Jwt >= 7.7.3`, and NuGet refuses a downgrade from the 7.3.1 pin, so that pin moved to 7.7.3 (same major). The `SystemExtensionVersion` bump was needed because BlazorAdmin, which has no direct `System.Text.Json` reference, was still resolving 8.0.0 through `System.Net.Http.Json`. Latest versions were taken from the NuGet flat-container index, not guessed. No framework major change.
+Resolved after: System.Formats.Asn1 8.0.2, Microsoft.Extensions.Caching.Memory 8.0.1, WebAssembly.Server 8.0.34, Azure.Identity 1.21.0, Microsoft.Identity.Client 4.84.2, Microsoft.Data.SqlClient 5.1.9, EF Core 8.0.34.
+Verified: `dotnet list <project> package --vulnerable --include-transitive` for each of the 10 projects -> "has no vulnerable packages" for all 10 (was 9 distinct packages, 13 advisories). `dotnet build` -> 0 errors.
+Tests: full suite 74/74 (UnitTests 44, IntegrationTests 3, FunctionalTests 12, PublicApiIntegrationTests 15)
+Behaviour: unchanged
+
