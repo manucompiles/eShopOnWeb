@@ -1,3 +1,10 @@
+> **Security re-engineering fork.** This is `manucompiles/eShopOnWeb`, a fork of Microsoft's
+> archived reference application re-engineered for security as an SME 2026 AI-in-Action exercise.
+> `main` is upstream, untouched. All work is on the `security-reengineering` branch.
+> Start with [docs/security-review/](docs/security-review/) for what was found and fixed, and
+> [Running this fork locally](#running-this-fork-locally) to build, test and run it.
+> The original Microsoft README follows.
+
 # Microsoft eShopOnWeb ASP.NET Core Reference Application
 
 > eShop sample applications have been updated and moved to https://github.com/dotnet/eShop. Active development will continue there. We also recommend the [Reliable Web App](https://learn.microsoft.com/azure/architecture/web-apps/guides/reliable-web-app/overview) patterns guidance for building web apps with enterprise app patterns.
@@ -30,7 +37,29 @@ The goal for this sample is to demonstrate some of the principles and patterns d
 > #### The `main` branch is currently running ASP.NET Core 8.0.
 > #### Older versions are tagged.
 
-## Required configuration (this fork)
+## Running this fork locally
+
+### Prerequisites
+
+- .NET 8 SDK (a newer SDK builds it too; the .NET 8 runtime must be installed to run the tests)
+- Docker, only for `docker compose` and for the security scanners
+- No database install is needed: the test suite uses the in-memory provider, and `docker compose`
+  starts SQL Server for you. Running `dotnet run` directly expects SQL Server LocalDB as upstream did.
+
+### Build and test
+
+```
+git clone https://github.com/manucompiles/eShopOnWeb.git
+cd eShopOnWeb
+git checkout security-reengineering
+dotnet restore eShopOnWeb.sln
+dotnet build eShopOnWeb.sln
+dotnet test eShopOnWeb.sln
+```
+
+74 tests pass. To see the state this fork started from, `git checkout main` and run the same.
+
+### Required configuration
 
 Both `Web` and `PublicApi` sign and validate JSON Web Tokens with a key that must come from
 configuration. Neither application starts without it. For local development, set user secrets
@@ -63,6 +92,41 @@ Any other environment supplies the same keys as environment variables (`Jwt__Sig
 `Jwt__Issuer`, `Jwt__Audience`, `Seed__DemoUserPassword`, `Seed__AdminPassword`) or through
 Azure Key Vault. The test projects carry their own test values. Background:
 `docs/security-review/02-findings.md`, S-02, S-03 and C-01.
+
+### Run
+
+With user secrets set in both projects, from two terminals:
+
+```
+dotnet run --project src/PublicApi      # https://localhost:5099, Swagger at /swagger in Development
+dotnet run --project src/Web            # https://localhost:44315
+```
+
+Or with Docker, after copying `.env.example` to `.env` and filling it in:
+
+```
+docker compose up --build               # Web on http://localhost:5106, API on http://localhost:5200
+```
+
+### Security scans
+
+The scanners run from their official images; nothing is installed. The exact commands are in
+[docs/security-review/04-closure.md](docs/security-review/04-closure.md). The remediation
+patterns the agent followed are in
+[.claude/skills/security-remediation/SKILL.md](.claude/skills/security-remediation/SKILL.md)
+and can be reused on another .NET repository as they are.
+
+### What is where
+
+| Path | Contents |
+|---|---|
+| `docs/security-review/01-codebase-overview.md` | Architecture, design, features, dependency map (step 1) |
+| `docs/security-review/02-findings.md` | 24 findings with severity, CWE and OWASP mapping, and the fix plan (steps 2 and 3) |
+| `docs/security-review/03-remediation-log.md` | One entry per fix commit: pattern, change, proof, tests (step 4) |
+| `docs/security-review/04-closure.md` | Before and after, finding by finding (step 5) |
+| `docs/security-review/evidence/` | Raw scanner and test output, baseline and final |
+| `docs/submission/` | Problem statement and demo script for the review |
+| `.claude/skills/security-remediation/` | The reusable remediation skill |
 
 ## Topics (eBook TOC)
 
