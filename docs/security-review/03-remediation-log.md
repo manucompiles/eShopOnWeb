@@ -73,3 +73,11 @@ Verified: Semgrep `stacktrace-disclosure` and `missing-user-entrypoint` no longe
 Tests: full suite 74/74 (functional tests run under `Development`, so the gated middleware is still exercised there)
 Behaviour: unchanged in Development and Production. In the `Docker` environment the debug pages and Swagger are no longer served, which is the point.
 
+### I-03, I-04 - CI actions pinned by commit, internal workflow removed, Dependabot cooldown
+Pattern: P12
+Changed: `.github/workflows/dotnetcore.yml`, `.github/workflows/richnav.yml` (deleted), `.github/dependabot.yml`
+Why this shape: `actions/checkout@v2` and `actions/setup-dotnet@v1` were floating tags on retired majors. Both are now pinned to the commit SHA of the current release (checkout v7.0.1, setup-dotnet v6.1.0, resolved through the GitHub API) with the tag in a trailing comment. The deprecated `include-prerelease` input is gone. `richnav.yml` ran Microsoft's internal code indexer (`environment: internal`) and cannot work from a fork, so it is removed rather than pinned. Dependabot gains a 7-day cooldown on NuGet updates and a new `github-actions` ecosystem entry so the SHA pins above are kept current automatically.
+Verified: Semgrep full ruleset -> 0 findings (was 6: five `github-actions-mutable-action-tag`, one `dependabot-missing-cooldown`).
+Tests: not applicable, no code path changed
+Behaviour: unchanged
+
