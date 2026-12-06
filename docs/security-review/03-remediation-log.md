@@ -65,3 +65,11 @@ Verified: Trivy misconfig scan -> DS-0002 (High) gone from both Dockerfiles, onl
 Tests: not applicable, no code path changed; the Docker environment is not exercised by the test suite
 Behaviour: unchanged for the application. `docker compose` now requires a `.env` file.
 
+### C-02, C-03, C-04, C-05 - Debug surfaces, error disclosure, Swagger, AllowedHosts
+Pattern: P8, P9
+Changed: `src/Web/Program.cs`, `src/PublicApi/Program.cs`, `src/PublicApi/Middleware/ExceptionMiddleware.cs`, `src/Web/appsettings.json`, `src/PublicApi/appsettings.json`
+Why this shape: the Web developer exception page, EF migrations endpoint, `/allservices` service dump and WebAssembly debugging were enabled for `Development` or `Docker`; `Docker` is the environment the compose deployment runs with, so a containerised deployment shipped stack traces and a full DI listing. The condition is now `IsDevelopment()` only; a developer who wants those surfaces in a container sets `ASPNETCORE_ENVIRONMENT=Development` for it. Swagger in PublicApi is gated the same way. `ExceptionMiddleware` keeps the intentional 409 path for `DuplicateException` and, for anything else, logs the exception with method, path and trace identifier and answers with a fixed message instead of `exception.Message`. `AllowedHosts` moved from inside `Logging`, where it was never read, to the root of both files with its explicit value. The database selection branch in Web that also tests for `Docker` is untouched: it chooses local SQL over Key Vault and is not a debug surface.
+Verified: Semgrep `stacktrace-disclosure` and `missing-user-entrypoint` no longer reported; remaining Semgrep findings are the five CI items and the Dependabot item (next commit). `dotnet build` -> 0 errors.
+Tests: full suite 74/74 (functional tests run under `Development`, so the gated middleware is still exercised there)
+Behaviour: unchanged in Development and Production. In the `Docker` environment the debug pages and Swagger are no longer served, which is the point.
+
