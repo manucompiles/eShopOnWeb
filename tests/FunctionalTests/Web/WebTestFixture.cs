@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -15,6 +15,15 @@ namespace Microsoft.eShopWeb.FunctionalTests.Web;
 public class TestApplication : WebApplicationFactory<IBasketViewModelService>
 {
     private readonly string _environment = "Development";
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        // Test-only JWT settings. Host settings are part of the app configuration before Program runs.
+        foreach (var (key, value) in TestJwt.AsConfiguration())
+        {
+            builder.UseSetting(key, value);
+        }
+    }
 
     protected override IHost CreateHost(IHostBuilder builder)
     {

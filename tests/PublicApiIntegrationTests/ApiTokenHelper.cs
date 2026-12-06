@@ -1,4 +1,3 @@
-﻿using Microsoft.eShopWeb.ApplicationCore.Constants;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -35,10 +34,12 @@ namespace PublicApiIntegrationTests
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
 
-            var key = Encoding.ASCII.GetBytes(AuthorizationConstants.JWT_SECRET_KEY);
+            var key = Encoding.UTF8.GetBytes(TestJwt.SigningKey);
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims.ToArray()),
+                Issuer = TestJwt.Issuer,
+                Audience = TestJwt.Audience,
                 Expires = DateTime.UtcNow.AddHours(1),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
             };

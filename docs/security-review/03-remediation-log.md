@@ -41,3 +41,11 @@ Verified: `gitleaks detect --no-git --config .gitleaks.toml` -> "no leaks found"
 Tests: not applicable, no code path changed
 Behaviour: unchanged
 
+### S-02, C-01 - JWT signing key, issuer and audience from configuration; full token validation
+Pattern: P4, P7
+Changed: `src/Infrastructure/Identity/JwtSettings.cs` (new), `src/Infrastructure/Identity/IdentityTokenClaimService.cs`, `src/ApplicationCore/Constants/AuthorizationConstants.cs`, `src/PublicApi/Program.cs`, `src/Web/Program.cs`, `README.md`; tests: `tests/PublicApiIntegrationTests/appsettings.test.json`, `TestJwt.cs` and `ApiTokenHelper.cs` in both API test projects, `tests/FunctionalTests/PublicApi/ApiTestFixture.cs`, `tests/FunctionalTests/Web/WebTestFixture.cs`
+Why this shape: one `JwtSettings` type reads `Jwt:SigningKey`, `Jwt:Issuer` and `Jwt:Audience` and refuses to start the application if the key is absent or shorter than 32 bytes, with a message that says exactly how to set it. The same instance signs tokens in `IdentityTokenClaimService` and validates them in PublicApi, so issuer and audience cannot drift apart. `ValidateIssuer`, `ValidateAudience` and `ValidateLifetime` are on; `RequireHttpsMetadata` is on outside Development. The unused `AUTH_KEY` constant went with `JWT_SECRET_KEY`. Development values come from user secrets (documented in README), other environments from environment variables or Key Vault, which the Web production path already loads. Test projects carry a clearly named test key: the API integration tests through their existing `appsettings.test.json`, the functional tests through `ConfigureWebHost` + `UseSetting` in the fixtures. First attempt used `ConfigureAppConfiguration` inside `CreateHost`, which runs after `Program` has already read configuration under minimal hosting; all 12 functional tests failed at startup with the new validation message, which is the fail-fast behaviour working as intended. Moved to host settings and they pass.
+Verified: `dotnet build -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All` -> CA5404 no longer reported (was 2). `gitleaks detect --no-git` -> no leaks. `grep JWT_SECRET_KEY` -> none.
+Tests: full suite 74/74
+Behaviour: changed in configuration only. The applications now require `Jwt:*` settings to start; tests supply them. Token format and lifetime are unchanged apart from carrying `iss` and `aud`.
+

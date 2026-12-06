@@ -30,6 +30,27 @@ The goal for this sample is to demonstrate some of the principles and patterns d
 > #### The `main` branch is currently running ASP.NET Core 8.0.
 > #### Older versions are tagged.
 
+## Required configuration (this fork)
+
+Both `Web` and `PublicApi` sign and validate JSON Web Tokens with a key that must come from
+configuration. Neither application starts without it. For local development, set user secrets
+in both projects with the same values:
+
+```
+cd src/PublicApi
+dotnet user-secrets set "Jwt:SigningKey" "<a random value of at least 32 characters>"
+dotnet user-secrets set "Jwt:Issuer" "eShopOnWeb"
+dotnet user-secrets set "Jwt:Audience" "eShopOnWeb"
+cd ../Web
+dotnet user-secrets set "Jwt:SigningKey" "<the same value>"
+dotnet user-secrets set "Jwt:Issuer" "eShopOnWeb"
+dotnet user-secrets set "Jwt:Audience" "eShopOnWeb"
+```
+
+Any other environment supplies the same three keys as environment variables
+(`Jwt__SigningKey`, `Jwt__Issuer`, `Jwt__Audience`) or through Azure Key Vault. The test
+projects carry their own test values. Background: `docs/security-review/02-findings.md`, S-02 and C-01.
+
 ## Topics (eBook TOC)
 
 - Introduction
