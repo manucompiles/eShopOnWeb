@@ -49,3 +49,11 @@ Verified: `dotnet build -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All`
 Tests: full suite 74/74
 Behaviour: changed in configuration only. The applications now require `Jwt:*` settings to start; tests supply them. Token format and lifetime are unchanged apart from carrying `iss` and `aud`.
 
+### S-03 - Seed account passwords from configuration; no constant password
+Pattern: P5
+Changed: `src/Infrastructure/Identity/SeedSettings.cs` (new), `src/Infrastructure/Identity/AppIdentityDbContextSeed.cs`, `src/ApplicationCore/Constants/AuthorizationConstants.cs` (deleted, it was empty after this), `src/Web/Program.cs`, `src/PublicApi/Program.cs`, `src/Web/Pages/Admin/Index.cshtml.cs` and `EditCatalogItem.cshtml.cs` (dead `using`), `README.md`; tests: `appsettings.test.json`, `TestSeed.cs` in both API test projects, both functional fixtures, `AuthenticateEndpointTest.cs`, `AuthenticateEndpoint.cs`, and the two Web login tests now read the password from `TestSeed`
+Why this shape: `Pass@word1` was a compile-time constant assigned to `admin@microsoft.com` (Administrators) and `demouser@microsoft.com` on every start in every environment. `SeedSettings` reads `Seed:AdminPassword` and `Seed:DemoUserPassword`; each account is created only when its password is configured, otherwise one information log line says it was skipped. The user names stay as named constants on the seeder because they are not secrets and the login page and tests refer to them. Unlike the JWT key this is deliberately not a startup failure: an application without demo accounts is a valid, safer state. Development values go in user secrets (README). Tests configure both passwords through the same test configuration path as the JWT values.
+Verified: `grep -rn "Pass@word1\|DEFAULT_PASSWORD" src` -> none. `grep -rn AuthorizationConstants src tests` -> none. `dotnet build` -> 0 errors.
+Tests: full suite 74/74
+Behaviour: changed in configuration only. Without `Seed:*` values the demo accounts are not created; with them the behaviour is identical to before. Tests supply them.
+

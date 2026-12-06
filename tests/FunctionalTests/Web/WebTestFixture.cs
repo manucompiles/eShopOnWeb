@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
@@ -18,8 +19,8 @@ public class TestApplication : WebApplicationFactory<IBasketViewModelService>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        // Test-only JWT settings. Host settings are part of the app configuration before Program runs.
-        foreach (var (key, value) in TestJwt.AsConfiguration())
+        // Test-only JWT and seed settings. Host settings are part of the app configuration before Program runs.
+        foreach (var (key, value) in TestJwt.AsConfiguration().Concat(TestSeed.AsConfiguration()))
         {
             builder.UseSetting(key, value);
         }

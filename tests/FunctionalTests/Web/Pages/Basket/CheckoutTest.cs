@@ -44,7 +44,7 @@ public class CheckoutTest : IClassFixture<TestApplication>
         var longinKeyValues = new List<KeyValuePair<string, string>>
         {
             new KeyValuePair<string, string>("email", "demouser@microsoft.com"),
-            new KeyValuePair<string, string>("password", "Pass@word1"),
+            new KeyValuePair<string, string>("password", TestSeed.DemoUserPassword),
             new KeyValuePair<string, string>(WebPageHelpers.TokenTag, WebPageHelpers.GetRequestVerificationToken(await loginResponse.Content.ReadAsStringAsync()))
         };
         var loginFormContent = new FormUrlEncodedContent(longinKeyValues);

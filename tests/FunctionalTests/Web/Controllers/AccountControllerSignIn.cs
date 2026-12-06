@@ -63,7 +63,7 @@ public class AccountControllerSignIn : IClassFixture<TestApplication>
         var keyValues = new List<KeyValuePair<string, string>>
         {
             new KeyValuePair<string, string>("Email", "demouser@microsoft.com"),
-            new KeyValuePair<string, string>("Password", "Pass@word1"),
+            new KeyValuePair<string, string>("Password", TestSeed.DemoUserPassword),
             new KeyValuePair<string, string>(WebPageHelpers.TokenTag, WebPageHelpers.GetRequestVerificationToken(stringResponse1))
         };
         var formContent = new FormUrlEncodedContent(keyValues);
@@ -83,7 +83,7 @@ public class AccountControllerSignIn : IClassFixture<TestApplication>
         var keyValues = new List<KeyValuePair<string, string>>
         {
             new KeyValuePair<string, string>("Email", "demouser@microsoft.com"),
-            new KeyValuePair<string, string>("Password", "Pass@word1"),
+            new KeyValuePair<string, string>("Password", TestSeed.DemoUserPassword),
             new KeyValuePair<string, string>(WebPageHelpers.TokenTag, WebPageHelpers.GetRequestVerificationToken(stringResponse1))
         };
         var formContent = new FormUrlEncodedContent(keyValues);

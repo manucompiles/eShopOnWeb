@@ -1,3 +1,4 @@
+using System.Linq;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -15,8 +16,8 @@ public class TestApiApplication : WebApplicationFactory<AuthenticateEndpoint>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        // Test-only JWT settings. Host settings are part of the app configuration before Program runs.
-        foreach (var (key, value) in TestJwt.AsConfiguration())
+        // Test-only JWT and seed settings. Host settings are part of the app configuration before Program runs.
+        foreach (var (key, value) in TestJwt.AsConfiguration().Concat(TestSeed.AsConfiguration()))
         {
             builder.UseSetting(key, value);
         }

@@ -1,9 +1,8 @@
-﻿//using System.Net.Http;
+//using System.Net.Http;
 //using System.Text;
 //using System.Text.Json;
 //using System.Threading.Tasks;
-//using Microsoft.eShopWeb.ApplicationCore.Constants;
-//using Microsoft.eShopWeb.FunctionalTests.PublicApi;
+////using Microsoft.eShopWeb.FunctionalTests.PublicApi;
 //using Microsoft.eShopWeb.PublicApi.AuthEndpoints;
 //using Xunit;
 
@@ -22,7 +21,7 @@
 //    public HttpClient Client { get; }
 
 //    [Theory]
-//    [InlineData("demouser@microsoft.com", AuthorizationConstants.DEFAULT_PASSWORD, true)]
+//    [InlineData("demouser@microsoft.com", TestSeed.DemoUserPassword, true)]
 //    [InlineData("demouser@microsoft.com", "badpassword", false)]
 //    [InlineData("baduser@microsoft.com", "badpassword", false)]
 //    public async Task ReturnsExpectedResultGivenCredentials(string testUsername, string testPassword, bool expectedResult)

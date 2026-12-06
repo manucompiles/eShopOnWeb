@@ -47,9 +47,19 @@ dotnet user-secrets set "Jwt:Issuer" "eShopOnWeb"
 dotnet user-secrets set "Jwt:Audience" "eShopOnWeb"
 ```
 
-Any other environment supplies the same three keys as environment variables
-(`Jwt__SigningKey`, `Jwt__Issuer`, `Jwt__Audience`) or through Azure Key Vault. The test
-projects carry their own test values. Background: `docs/security-review/02-findings.md`, S-02 and C-01.
+The two demonstration accounts (`demouser@microsoft.com` and `admin@microsoft.com`) are created
+at startup only when their passwords are configured. To have them locally, add to the same user
+secrets in both projects:
+
+```
+dotnet user-secrets set "Seed:DemoUserPassword" "<a password that meets the Identity rules>"
+dotnet user-secrets set "Seed:AdminPassword" "<another one>"
+```
+
+Any other environment supplies the same keys as environment variables (`Jwt__SigningKey`,
+`Jwt__Issuer`, `Jwt__Audience`, `Seed__DemoUserPassword`, `Seed__AdminPassword`) or through
+Azure Key Vault. The test projects carry their own test values. Background:
+`docs/security-review/02-findings.md`, S-02, S-03 and C-01.
 
 ## Topics (eBook TOC)
 
