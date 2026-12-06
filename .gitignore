@@ -263,3 +263,6 @@ pub/
 
 # ASP.NET Core Data Protection key rings must never be committed (see docs/security-review/02-findings.md S-01)
 key-*.xml
+
+# Local environment files for docker compose (see .env.example)
+.env

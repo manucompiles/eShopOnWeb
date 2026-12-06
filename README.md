@@ -56,6 +56,9 @@ dotnet user-secrets set "Seed:DemoUserPassword" "<a password that meets the Iden
 dotnet user-secrets set "Seed:AdminPassword" "<another one>"
 ```
 
+For `docker compose`, copy `.env.example` to `.env` in the repository root and fill it in; the
+compose files pass those values to the containers and refuse to start without the required ones.
+
 Any other environment supplies the same keys as environment variables (`Jwt__SigningKey`,
 `Jwt__Issuer`, `Jwt__Audience`, `Seed__DemoUserPassword`, `Seed__AdminPassword`) or through
 Azure Key Vault. The test projects carry their own test values. Background:

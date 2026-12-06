@@ -57,3 +57,11 @@ Verified: `grep -rn "Pass@word1\|DEFAULT_PASSWORD" src` -> none. `grep -rn Autho
 Tests: full suite 74/74
 Behaviour: changed in configuration only. Without `Seed:*` values the demo accounts are not created; with them the behaviour is identical to before. Tests supply them.
 
+### I-01, S-04 - Containers run as non-root; compose secrets move to .env
+Pattern: P10, P11
+Changed: `src/Web/Dockerfile`, `src/PublicApi/Dockerfile`, `docker-compose.yml`, `docker-compose.override.yml`, `src/Web/appsettings.Docker.json`, `src/PublicApi/appsettings.Docker.json`, `.env.example` (new), `.gitignore`, `README.md`
+Why this shape: both runtime stages now end with `USER app`, the uid 1654 user the `aspnet:8.0` image ships; the apps already listened on 8080 so nothing else changes. PublicApi's `EXPOSE 80/443` became `EXPOSE 8080` because a non-root process cannot bind those ports and the lines were documentation only. The `sa` password leaves `docker-compose.yml` and both `appsettings.Docker.json` files; compose now reads `SA_PASSWORD` from a git-ignored `.env` and injects the connection strings, and the same file carries the JWT and seed values the previous two fixes introduced, so `docker compose up` keeps working. `${VAR:?message}` makes a missing required value a compose error with instructions rather than a silent default. The connection strings also lose the contradictory `Integrated Security=true` + `Trusted_Connection=false` pair; SQL authentication was what actually happened before and is what is written now. `.env.example` documents every variable.
+Verified: Trivy misconfig scan -> DS-0002 (High) gone from both Dockerfiles, only DS-0026 (Low, accepted as I-02) remains. `docker compose --env-file <dummy> config` renders the expected environment; with no env file it fails with "required variable SA_PASSWORD is missing". `grep someThingComplicated` -> none outside the findings evidence.
+Tests: not applicable, no code path changed; the Docker environment is not exercised by the test suite
+Behaviour: unchanged for the application. `docker compose` now requires a `.env` file.
+

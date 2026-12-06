@@ -1,20 +1,32 @@
 version: '3.4'
+
+# Secrets and environment-specific values come from a git-ignored .env file in this folder.
+# Copy .env.example to .env and fill it in before running docker compose.
+x-app-environment: &app-environment
+  ASPNETCORE_ENVIRONMENT: Docker
+  ASPNETCORE_URLS: http://+:8080
+  ConnectionStrings__CatalogConnection: Server=sqlserver,1433;Initial Catalog=Microsoft.eShopOnWeb.CatalogDb;User Id=sa;Password=${SA_PASSWORD:?Set SA_PASSWORD in .env};TrustServerCertificate=true;
+  ConnectionStrings__IdentityConnection: Server=sqlserver,1433;Initial Catalog=Microsoft.eShopOnWeb.Identity;User Id=sa;Password=${SA_PASSWORD:?Set SA_PASSWORD in .env};TrustServerCertificate=true;
+  Jwt__SigningKey: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env (at least 32 characters)}
+  Jwt__Issuer: ${JWT_ISSUER:-eShopOnWeb}
+  Jwt__Audience: ${JWT_AUDIENCE:-eShopOnWeb}
+  Seed__DemoUserPassword: ${SEED_DEMO_USER_PASSWORD:-}
+  Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:-}
+
 services:
- eshopwebmvc:
-   environment:
-     - ASPNETCORE_ENVIRONMENT=Docker
-     - ASPNETCORE_URLS=http://+:8080
-   ports:
-     - "5106:8080"
-   volumes:
-     - ~/.aspnet/https:/root/.aspnet/https:ro
-     - ~/.microsoft/usersecrets:/root/.microsoft/usersecrets:ro
- eshoppublicapi:
-   environment:
-     - ASPNETCORE_ENVIRONMENT=Docker
-     - ASPNETCORE_URLS=http://+:8080
-   ports:
-     - "5200:8080"
-   volumes:
-     - ~/.aspnet/https:/root/.aspnet/https:ro
-     - ~/.microsoft/usersecrets:/root/.microsoft/usersecrets:ro
+  eshopwebmvc:
+    environment:
+      <<: *app-environment
+    ports:
+      - "5106:8080"
+    volumes:
+      - ~/.aspnet/https:/root/.aspnet/https:ro
+      - ~/.microsoft/usersecrets:/root/.microsoft/usersecrets:ro
+  eshoppublicapi:
+    environment:
+      <<: *app-environment
+    ports:
+      - "5200:8080"
+    volumes:
+      - ~/.aspnet/https:/root/.aspnet/https:ro
+      - ~/.microsoft/usersecrets:/root/.microsoft/usersecrets:ro
