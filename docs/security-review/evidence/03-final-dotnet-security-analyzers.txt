@@ -1,0 +1,2 @@
+src/Web/Controllers/ManageController.cs(44,36): warning CA5395: Action method get_StatusMessage needs to specify the HTTP request kind explicitly (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5395)
+src/Web/Controllers/ManageController.cs(44,41): warning CA5395: Action method set_StatusMessage needs to specify the HTTP request kind explicitly (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5395)

@@ -1,0 +1,26 @@
+┌─────────────┐
+└─────────────┘
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      42     380          Community     725                                                                
+  csharp           27     210                                                                                           
+  json              3      23                                                                                           
+  yaml             25       5                                                                                           
+  dockerfile        4       2                                                                                           
+  js               78       1                                                                                           
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 179
+ • Targets scanned: 380
+ • Parsed lines: ~100.0%
+   ◦ Matching --exclude patterns: 18
+   ◦ Files matching .semgrepignore patterns: 55
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 179 rules on 380 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/

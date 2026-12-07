@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 3,
+  "EndColumn": 47,
+  "Match": "key <redacted 41 chars>",
+  "Secret": "768c<redacted 32 chars>",
+  "File": "/src/src/Web/key-768c1632-cf7b-41a9-bb7a-bff228ae8fba.xml",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.617861,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "/src/src/Web/key-768c1632-cf7b-41a9-bb7a-bff228ae8fba.xml:generic-api-key:2"
+ }
+]

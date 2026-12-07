@@ -20,6 +20,6 @@ services:
     ports:
       - "1433:1433"
     environment:
-      - SA_PASSWORD=@someThingComplicated1234
+      - SA_PASSWORD=${SA_PASSWORD:?Set SA_PASSWORD in .env (copy .env.example)}
       - ACCEPT_EULA=Y
 

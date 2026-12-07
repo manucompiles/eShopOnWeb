@@ -1,0 +1,20 @@
+  All projects are up-to-date for restore.
+The given project `ApplicationCore` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `BlazorAdmin` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `BlazorShared` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `Infrastructure` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `PublicApi` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `Web` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `FunctionalTests` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `IntegrationTests` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `PublicApiIntegrationTests` has no vulnerable packages given the current sources.
+  All projects are up-to-date for restore.
+The given project `UnitTests` has no vulnerable packages given the current sources.

@@ -1,0 +1,25 @@
+  Restore operation started
+  6 libraries restored in 0.44 seconds
+  BlazorShared -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/BlazorShared/bin/Debug/net8.0/BlazorShared.dll
+  ApplicationCore -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/ApplicationCore/bin/Debug/net8.0/ApplicationCore.dll
+  Infrastructure -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/Infrastructure/bin/Debug/net8.0/Infrastructure.dll
+  PublicApi -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/PublicApi/bin/Debug/net8.0/PublicApi.dll
+  BlazorAdmin -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/BlazorAdmin/bin/Debug/net8.0/BlazorAdmin.dll
+  BlazorAdmin (Blazor output) -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/BlazorAdmin/bin/Debug/net8.0/wwwroot
+  Web -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/src/Web/bin/Debug/net8.0/Web.dll
+  UnitTests -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/UnitTests/bin/Debug/net8.0/UnitTests.dll
+  FunctionalTests -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/FunctionalTests/bin/Debug/net8.0/FunctionalTests.dll
+  PublicApiIntegrationTests -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/PublicApiIntegrationTests/bin/Debug/net8.0/PublicApiIntegrationTests.dll
+Test run for /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/UnitTests/bin/Debug/net8.0/UnitTests.dll (.NETCoreApp,Version=v8.0)
+Test run for /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/FunctionalTests/bin/Debug/net8.0/FunctionalTests.dll (.NETCoreApp,Version=v8.0)
+Test run for /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/PublicApiIntegrationTests/bin/Debug/net8.0/PublicApiIntegrationTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+Passed!  - Failed:     0, Passed:    44, Skipped:     0, Total:    44, Duration: 483 ms - UnitTests.dll (net8.0)
+  IntegrationTests -> /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/IntegrationTests/bin/Debug/net8.0/IntegrationTests.dll
+Test run for /home/manu/Personal/Code/AI in Action/eShopOnWeb/tests/IntegrationTests/bin/Debug/net8.0/IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 2 s - IntegrationTests.dll (net8.0)
+Passed!  - Failed:     0, Passed:    15, Skipped:     0, Total:    15, Duration: 13 s - PublicApiIntegrationTests.dll (net8.0)
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 13 s - FunctionalTests.dll (net8.0)

@@ -1,0 +1,4 @@
+src/PublicApi/Program.cs(67,9): warning CA5404: TokenValidationParameters.ValidateIssuer should not be set to false as it disables important validation (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5404)
+src/PublicApi/Program.cs(68,9): warning CA5404: TokenValidationParameters.ValidateAudience should not be set to false as it disables important validation (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5404)
+src/Web/Controllers/ManageController.cs(44,36): warning CA5395: Action method get_StatusMessage needs to specify the HTTP request kind explicitly (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5395)
+src/Web/Controllers/ManageController.cs(44,41): warning CA5395: Action method set_StatusMessage needs to specify the HTTP request kind explicitly (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5395)

@@ -1,0 +1,80 @@
+                   
+                   
+┌─────────────────┐
+│ 9 Code Findings │
+└─────────────────┘
+                               
+    /src/.github/dependabot.yml
+    ❯❱ package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown
+          ❰❰ Blocking ❱❱
+          This Dependabot configuration does not set a cooldown period. Newly published packages can be     
+          malicious or unstable. Add a `cooldown` block with `default-days: 7` to each `package-ecosystem`  
+          entry under `updates` to wait 7 days before proposing updates to newly published package versions.
+          Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-                
+          updates/configuration-options-for-the-dependabot.yml-file#cooldown                                
+          Details: https://sg.run/5WvGK                                                                     
+                                                                                                            
+            3┆ - package-ecosystem: "nuget"
+            4┆   directory: "/"
+            5┆   schedule:
+            6┆     interval: "daily"
+                                         
+    /src/.github/workflows/dotnetcore.yml
+    ❯❱ yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+          ❰❰ Blocking ❱❱
+          GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently   
+          repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-
+          github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: 
+          actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.                                         
+          Details: https://sg.run/2LgAL                                                                       
+                                                                                                              
+           11┆ - uses: actions/checkout@v2
+            ⋮┆----------------------------------------
+           13┆ uses: actions/setup-dotnet@v1
+                                      
+    /src/.github/workflows/richnav.yml
+    ❯❱ yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+          ❰❰ Blocking ❱❱
+          GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently   
+          repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-
+          github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: 
+          actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.                                         
+          Details: https://sg.run/2LgAL                                                                       
+                                                                                                              
+           11┆ - uses: actions/checkout@v2
+            ⋮┆----------------------------------------
+           13┆ uses: actions/setup-dotnet@v1
+            ⋮┆----------------------------------------
+           20┆ - uses: microsoft/RichCodeNavIndexer@v0.1
+                                 
+    /src/src/PublicApi/Dockerfile
+   ❯❯❱ dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
+          ❰❰ Blocking ❱❱
+          By not specifying a USER, a program in the container may run as 'root'. This is a security hazard.
+          If an attacker can control a process running as root, they may have control over the container.   
+          Ensure that the last USER in a Dockerfile is a USER other than 'root'.                            
+          Details: https://sg.run/k281                                                                      
+                                                                                                            
+           ▶▶┆ Autofix ▶ USER non-root ENTRYPOINT ["dotnet", "PublicApi.dll"]
+           25┆ ENTRYPOINT ["dotnet", "PublicApi.dll"]
+                           
+    /src/src/Web/Dockerfile
+   ❯❯❱ dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
+          ❰❰ Blocking ❱❱
+          By not specifying a USER, a program in the container may run as 'root'. This is a security hazard.
+          If an attacker can control a process running as root, they may have control over the container.   
+          Ensure that the last USER in a Dockerfile is a USER other than 'root'.                            
+          Details: https://sg.run/k281                                                                      
+                                                                                                            
+           ▶▶┆ Autofix ▶ USER non-root ENTRYPOINT ["dotnet", "Web.dll"]
+           27┆ ENTRYPOINT ["dotnet", "Web.dll"]
+                           
+    /src/src/Web/Program.cs
+    ❯❱ csharp.lang.security.stacktrace-disclosure.stacktrace-disclosure
+          ❰❰ Blocking ❱❱
+          Stacktrace information is displayed in a non-Development environment. Accidentally disclosing       
+          sensitive stack trace information in a production environment aids an attacker in reconnaissance and
+          information gathering.                                                                              
+          Details: https://sg.run/XvkA                                                                        
+                                                                                                              
+          172┆ app.UseDeveloperExceptionPage();
