@@ -2,7 +2,8 @@
 
 Step 4 of the security re-engineering exercise. One entry per fix commit, in the order the
 commits were made. Every change was made by the agent (Claude Code) through the
-`security-remediation` skill, with the diff reviewed before commit. Pattern numbers refer to
+`security-remediation` skill, on my instruction, one finding group at a time; each diff and commit
+message was shown before the commit and I stepped in where something needed changing. Pattern numbers refer to
 the skill. Finding IDs refer to `02-findings.md`.
 
 Baseline to beat: 74 tests passing, 1 Critical, 8 High vulnerable packages (9 distinct),

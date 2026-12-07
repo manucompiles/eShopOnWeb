@@ -266,3 +266,10 @@ key-*.xml
 
 # Local environment files for docker compose (see .env.example)
 .env
+
+# Submission paperwork for the review is kept outside the repository
+/docs/submission/
+
+# Python bytecode from the toolkit scripts
+__pycache__/
+*.pyc

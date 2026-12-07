@@ -7,7 +7,8 @@ is at the end.
 
 ## How the scan was run
 
-Four automated sources plus a manual read, all against the unmodified tree. Raw output is in
+Five automated sources, the advisory database for the metadata on each advisory, and a manual
+read, all against the unmodified tree. Raw output is in
 [evidence/](evidence/) with a `02-` prefix.
 
 | Source | Covers | Evidence |

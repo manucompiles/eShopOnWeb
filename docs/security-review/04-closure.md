@@ -65,14 +65,20 @@ and Swagger are no longer served. That is the fix for C-03 and C-04, not a side 
 
 ## How the work was done
 
-Every change on this branch was made by the agent (Claude Code) through the
-`security-remediation` skill in `.claude/skills/`, one finding group per commit, with the diff
-reviewed before each commit. The log in `03-remediation-log.md` has one entry per commit stating
-the pattern applied, why the fix has the shape it has, the command that proved it and the test
-result. Two things did not go to plan and are recorded there rather than smoothed over: the
-first attempt at injecting test configuration ran after `Program` had read it and failed all
-functional tests until it was moved to host settings, and a `git add` with a stale pathspec
-produced a commit that had to be amended.
+The problem statement forbids manual coding, so every change on this branch was made by the
+agent (Claude Code) through the `security-remediation` skill in `.claude/skills/`. After the
+run, the other four steps were captured as skills too; `.claude/TOOLKIT.md` is the one-page
+process and `.claude/` as a whole is what a second repository would copy. The
+direction was mine: which problem statement, which codebase, the rule that `main` stays
+upstream, the rule that nothing is committed without my go-ahead, the decision to write the
+skill before any fix, and the judgement calls listed in `00-working-notes.md` (AutoMapper
+removed rather than upgraded, .NET 8 kept, two Lows accepted, demo accounts made optional). The
+log in `03-remediation-log.md` has one entry per commit stating the pattern applied, why the fix
+has the shape it has, the command that proved it and the test result. Two things did not go to
+plan and are recorded there rather than smoothed over: the first attempt at injecting test
+configuration ran after `Program` had read it and failed all functional tests until it was
+moved to host settings, and a `git add` with a stale pathspec produced a commit that had to be
+amended before push.
 
 ## Reproducing the verification
 
@@ -82,10 +88,14 @@ From the repository root on the `security-reengineering` branch:
 dotnet restore eShopOnWeb.sln
 for p in src/*/*.csproj tests/*/*.csproj; do dotnet list "$p" package --vulnerable --include-transitive; done
 dotnet test eShopOnWeb.sln
-dotnet build eShopOnWeb.sln -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All
+dotnet build eShopOnWeb.sln --no-incremental -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All
 docker run --rm -v "$PWD":/src:ro aquasec/trivy:latest fs --scanners vuln,secret,misconfig --skip-dirs /src/**/bin --skip-dirs /src/**/obj /src
 docker run --rm -v "$PWD":/src:ro semgrep/semgrep:latest semgrep scan --config p/csharp --config p/owasp-top-ten --config p/security-audit --config p/secrets --exclude '**/bin/**' --exclude '**/obj/**' --exclude 'docs/**' --metrics off /src
 docker run --rm -v "$PWD":/src:ro zricethezav/gitleaks:latest detect --source /src --config /src/.gitleaks.toml --no-git --no-banner
 ```
 
 Check out `main` and run the same commands to reproduce the baseline.
+
+The toolkit does the same in one command:
+`.claude/skills/security-verify/scripts/capture-final.sh . eShopOnWeb.sln docs/security-review/evidence`
+(see `.claude/TOOLKIT.md`).

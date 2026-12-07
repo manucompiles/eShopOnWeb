@@ -3,9 +3,9 @@ name: security-remediation
 description: Fix a classified security finding in a .NET codebase without changing behaviour. Use for every remediation in a security re-engineering pass - dependency CVEs, hardcoded secrets, auth misconfiguration, container and CI hygiene. One finding group per invocation. Encodes the fix pattern, the proof required, and the commit shape, so remediation is repeatable rather than prompt-by-prompt.
 ---
 
-# Security remediation
+# Security remediation (step 4 of the toolkit)
 
-You are fixing one group of findings from a findings report. The report gives each finding an
+Part of `.claude/TOOLKIT.md`. You are fixing one group of findings from a findings report. The report gives each finding an
 ID, a severity, a CWE, a location and a proposed fix. Your job is to apply the matching pattern
 below, prove the finding is closed, prove nothing else changed, and leave a commit a reviewer
 can follow without you in the room.
@@ -66,7 +66,7 @@ output.
 patch (`8.0.2`) with advisories fixed in a later patch of the same major. In central package
 management this is usually one variable (`AspNetVersion`, `EntityFrameworkCoreVersion`).
 *Do:* move the variable to the latest patch of the same major. Check NuGet for the real
-latest (`https://api.nuget.org/v3-flatcontainer/<id>/index.json`), do not guess. Bump sibling
+latest with `scripts/nuget-latest.sh --major <n> <package>`, do not guess. Bump sibling
 pins that share the family so versions stay aligned.
 *Don't:* jump to the next major. Don't bump unrelated packages "while you are there".
 *Prove:* vulnerability scan clean for those packages; full test suite green.
@@ -155,12 +155,21 @@ same variable. README gains one line on copying the example.
 cannot run in this repository (organisation-internal tooling).
 *Prove:* Semgrep `github-actions-mutable-action-tag` gone.
 
+### When no pattern fits
+
+The catalogue is a record of what has been met so far, not a limit. If a finding matches no
+pattern: apply the rules above (smallest correct change, behaviour frozen, prove it with the
+tool that found it, log it), fix it, and add the new pattern to this file in the same commit,
+in the same shape: recognise, do, don't, prove. The next repository then starts with one more.
+
 ## Verification commands
 
+`<solution>` is the solution file named in the repository's `CLAUDE.md` project facts.
+
 ```
-dotnet list eShopOnWeb.sln package --vulnerable --include-transitive
-dotnet build eShopOnWeb.sln --no-restore -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All
-dotnet test eShopOnWeb.sln --no-restore
+dotnet list <solution> package --vulnerable --include-transitive
+dotnet build <solution> --no-restore --no-incremental -p:AnalysisLevel=latest-all -p:AnalysisModeSecurity=All
+dotnet test <solution> --no-restore
 docker run --rm -v "$PWD":/src:ro aquasec/trivy:latest fs --scanners vuln,secret,misconfig --skip-dirs /src/**/bin --skip-dirs /src/**/obj /src
 docker run --rm -v "$PWD":/src:ro semgrep/semgrep:latest semgrep scan --config p/csharp --config p/owasp-top-ten --config p/security-audit --config p/secrets --exclude '**/bin/**' --exclude '**/obj/**' --metrics off /src
 docker run --rm -v "$PWD":/src:ro zricethezav/gitleaks:latest detect --source /src --no-git --no-banner --exit-code 0
@@ -191,3 +200,7 @@ fix(security): <what changed, plain words> (<IDs>; <CWE list>)
 ```
 
 Conventional prefix, no trailers, no tool attribution, no em dashes.
+
+## Files
+
+- `scripts/nuget-latest.sh` - latest stable version of a package, optionally within a major

@@ -1,6 +1,7 @@
 > **Security re-engineering fork.** This is `manucompiles/eShopOnWeb`, a fork of Microsoft's
 > archived reference application re-engineered for security as an SME 2026 AI-in-Action exercise.
-> `main` is upstream, untouched. All work is on the `security-reengineering` branch.
+> `main` is upstream, untouched. All work is on the `security-reengineering` branch and is
+> presented as [pull request #1](https://github.com/manucompiles/eShopOnWeb/pull/1).
 > Start with [docs/security-review/](docs/security-review/) for what was found and fixed, and
 > [Running this fork locally](#running-this-fork-locally) to build, test and run it.
 > The original Microsoft README follows.
@@ -43,8 +44,8 @@ The goal for this sample is to demonstrate some of the principles and patterns d
 
 - .NET 8 SDK (a newer SDK builds it too; the .NET 8 runtime must be installed to run the tests)
 - Docker, only for `docker compose` and for the security scanners
-- No database install is needed: the test suite uses the in-memory provider, and `docker compose`
-  starts SQL Server for you. Running `dotnet run` directly expects SQL Server LocalDB as upstream did.
+- No database install is needed: the test suite uses the in-memory provider, `docker compose`
+  starts SQL Server for you, and `dotnet run` can use the in-memory provider too (see Run).
 
 ### Build and test
 
@@ -99,8 +100,12 @@ With user secrets set in both projects, from two terminals:
 
 ```
 dotnet run --project src/PublicApi      # https://localhost:5099, Swagger at /swagger in Development
-dotnet run --project src/Web            # https://localhost:44315
+dotnet run --project src/Web            # https://localhost:5001
 ```
+
+Upstream expects SQL Server LocalDB for `dotnet run`, which only exists on Windows. To run
+without any database server, set `UseOnlyInMemoryDatabase=true` in the environment (or in user
+secrets) for both projects; the apps then use the in-memory provider, the same one the tests use.
 
 Or with Docker, after copying `.env.example` to `.env` and filling it in:
 
@@ -111,22 +116,23 @@ docker compose up --build               # Web on http://localhost:5106, API on h
 ### Security scans
 
 The scanners run from their official images; nothing is installed. The exact commands are in
-[docs/security-review/04-closure.md](docs/security-review/04-closure.md). The remediation
-patterns the agent followed are in
-[.claude/skills/security-remediation/SKILL.md](.claude/skills/security-remediation/SKILL.md)
-and can be reused on another .NET repository as they are.
+[docs/security-review/04-closure.md](docs/security-review/04-closure.md). The method is
+packaged as a toolkit: [.claude/TOOLKIT.md](.claude/TOOLKIT.md) is the one-page process and
+the five skills under `.claude/skills/` are the steps. Copy `.claude/` into another .NET
+repository to install it.
 
 ### What is where
 
 | Path | Contents |
 |---|---|
+| `docs/security-review/00-working-notes.md` | How the exercise was run: choices, tasks given to the agent, decisions, what went wrong |
 | `docs/security-review/01-codebase-overview.md` | Architecture, design, features, dependency map (step 1) |
 | `docs/security-review/02-findings.md` | 24 findings with severity, CWE and OWASP mapping, and the fix plan (steps 2 and 3) |
 | `docs/security-review/03-remediation-log.md` | One entry per fix commit: pattern, change, proof, tests (step 4) |
 | `docs/security-review/04-closure.md` | Before and after, finding by finding (step 5) |
 | `docs/security-review/evidence/` | Raw scanner and test output, baseline and final |
-| `docs/submission/` | Problem statement and demo script for the review |
-| `.claude/skills/security-remediation/` | The reusable remediation skill |
+| `.claude/TOOLKIT.md` | The process on one page: five steps, rules, conventions, how to install |
+| `.claude/skills/` | Five skills, one per step: `security-overview`, `security-scan`, `security-classify`, `security-remediation`, `security-verify` |
 
 ## Topics (eBook TOC)
 

@@ -1,9 +1,10 @@
 # eShopOnWeb - Codebase Overview
 
-Step 1 of the security re-engineering exercise. This document was produced by an AI agent
-(Claude Code) reading the repository at commit `4da8212` (upstream `main`, 13 Jan 2025) and
-reviewed by the author. It covers architecture, design, functional features and the dependency
-map. Nothing in the codebase was changed to produce it.
+Step 1 of the security re-engineering exercise. I had the agent (Claude Code) read the
+repository at commit `4da8212` (upstream `main`, 13 Jan 2025) and write this up; I reviewed it
+before it was committed as the first change on the branch. It covers architecture, design,
+functional features and the dependency map. Nothing in the codebase was changed to produce it.
+How the exercise was run is in `00-working-notes.md`.
 
 Baseline evidence captured at the same commit lives in [evidence/](evidence/):
 
